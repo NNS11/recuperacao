@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar Consulta</title>
+    <link rel="stylesheet" href="./../css/style.css">
+</head>
+<body>
+    <div id="header-container"></div>
+
+  <div id="listagem-container">
+    <h2>Listar Consultas</h2>
+    <div id="listar-consultas">
+      <p>Carregando consultas...</p>
+    </div>
+  </div>
+
+  <div id="formulario-edicao" style="display: none;">
+    <h2>Editar Consulta</h2>
+
+    <label for="editar-nome">Nome do Paciente:</label>
+    <input type="text" id="editar-nome"><br><br>
+
+    <label for="editar-consulta">O que deseja consultar:</label>
+    <input type="text" id="editar-consulta"><br><br>
+
+    <label for="editar-data">Data:</label>
+    <input type="date" id="editar-data"><br><br>
+
+    <label for="editar-hora">Horário:</label>
+    <input type="time" id="editar-hora"><br><br>
+
+    <input type="hidden" id="editar-id">
+    <button id="btnSalvarEdicao">Salvar Alterações</button>
+    <button id="btnCancelarEdicao">Cancelar</button>
+  </div>
+
+  <script type="module" src="./../js/listarConsulta.js"></script>
+
+  <script>
+    async function carregarHeader() {
+      const response = await fetch('./../componentes/header.html');
+      const headerHTML = await response.text();
+      document.getElementById('header-container').innerHTML = headerHTML;
+    }
+    carregarHeader();
+  </script>
+</body>
+</html>
